@@ -1253,6 +1253,221 @@
         color:var(--muted);font-size:14px;font-weight:600;
       }
       @media(max-width:640px){ .footer-bottom{padding-bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))} }
+
+      /* ============================================================
+         v8 — যোগাযোগ everywhere + site-এর নিজের AI chatbot widget
+         ============================================================ */
+      .wa-green{background:#128c4a !important;border-color:#128c4a !important;color:#fff !important;box-shadow:0 14px 30px rgba(18,140,74,.35)}
+      .wa-green:hover{background:#0e7a3f !important}
+      .btn{text-decoration:none}
+      .btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(124,58,237,.55);outline-offset:2px}
+
+      /* hero contact row */
+      .hero-contact{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px;animation:heroIn .8s cubic-bezier(.2,.8,.2,1) .78s both}
+      .hero-contact .hc-label{font-weight:800;font-size:15.5px}
+      .hero-contact .btn{display:inline-flex;align-items:center;gap:9px;padding:12px 20px;font-size:15.5px}
+      .hero-contact .btn svg{width:19px;height:19px;flex:none}
+      @media(max-width:920px){.hero-copy .hero-contact{order:7;margin-top:2px}}
+      @media(max-width:480px){
+        .hero-contact{display:grid;grid-template-columns:1fr 1fr}
+        .hero-contact .hc-label{grid-column:1/-1}
+        .hero-contact .wa-green{grid-column:1/-1}
+        .hero-contact .btn{justify-content:center;padding:12px 8px;font-size:15px;text-align:center}
+      }
+
+      /* contact section: direct number card */
+      .contact-direct{
+        margin-top:24px;background:linear-gradient(145deg,#e9f9f0,#fff7ec);
+        border:1.5px solid #b9e6cc;border-radius:22px;padding:20px 22px;
+      }
+      .contact-direct .cd-label{font-weight:800;font-size:14.5px;color:#0e7a3f;letter-spacing:.02em}
+      .contact-direct .cd-number{
+        display:block;font-family:"Sora","Baloo Da 2",sans-serif;font-weight:800;
+        font-size:clamp(28px,4.4vw,36px);letter-spacing:.01em;color:var(--ink);
+        text-decoration:none;line-height:1.25;margin:2px 0 4px;
+      }
+      .contact-direct .cd-number:hover{color:#0e7a3f}
+      .contact-direct p{color:var(--muted);font-size:15px}
+      .contact-direct .cd-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+      .contact-direct .cd-actions .btn{display:inline-flex;align-items:center;gap:9px;padding:12px 20px;font-size:15.5px}
+      .contact-direct .cd-actions svg{width:19px;height:19px;flex:none}
+      @media(max-width:480px){
+        .contact-direct .cd-actions{flex-direction:column}
+        .contact-direct .cd-actions .btn{width:100%;justify-content:center;padding:13px 10px}
+      }
+
+      /* form validation */
+      .field-error{display:none;color:#c81e3a;font-size:14px;font-weight:700}
+      .field-error.show{display:block}
+      .contact-form input[aria-invalid="true"]{border-color:#e11d48;background:#fff5f7}
+      .contact-out .co-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+      .contact-out .co-actions .btn{display:inline-flex;align-items:center;gap:9px}
+      .contact-out .co-actions svg{width:19px;height:19px}
+
+      /* footer contact column */
+      .footer-grid{grid-template-columns:1.35fr .85fr .85fr 1.05fr}
+      @media(max-width:960px){.footer-grid{grid-template-columns:1fr 1fr}}
+      @media(max-width:560px){.footer-grid{grid-template-columns:1fr}}
+      .footer-contact .fc-number{
+        display:block;font-family:"Sora","Baloo Da 2",sans-serif;font-weight:800;font-size:24px;
+        color:var(--ink);text-decoration:none;margin-bottom:6px;
+      }
+      .footer-contact .fc-number:hover{color:#0e7a3f}
+      .footer-contact p{margin-top:0}
+      .footer-contact .fc-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+      .footer-contact .fc-actions .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 17px;font-size:15px}
+      .footer-contact .fc-actions svg{width:18px;height:18px}
+      .footer-bottom{padding-bottom:calc(124px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+      @media(max-width:640px){.footer-bottom{padding-bottom:calc(142px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}}
+
+      /* old mobile sticky bar is replaced by the always-visible dock */
+      .sticky-bar{display:none !important}
+
+      /* ---------- floating dock: WhatsApp + AI chatbot, সবসময় visible ---------- */
+      .dock{
+        position:fixed;right:18px;z-index:90;
+        bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+        display:flex;flex-direction:column;align-items:flex-end;gap:10px;
+      }
+      .dock-btn{
+        display:inline-flex;align-items:center;gap:11px;text-decoration:none;cursor:pointer;
+        font-family:inherit;font-weight:800;font-size:16px;line-height:1.15;color:#fff;
+        border:0;border-radius:999px;padding:10px 20px 10px 10px;min-height:56px;
+        transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s ease;
+      }
+      .dock-btn small{display:block;font-size:12px;font-weight:700;opacity:.88}
+      .dock-btn:hover{transform:translateY(-3px) scale(1.02)}
+      .dock-btn:active{transform:scale(.97)}
+      .dock-ic{
+        width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;
+        background:rgba(255,255,255,.22);position:relative;
+      }
+      .dock-ic svg{width:21px;height:21px}
+      .dock-wa{background:linear-gradient(135deg,#1eb85c,#128c4a);box-shadow:0 16px 36px rgba(18,140,74,.45)}
+      .dock-chat{background:var(--grad);box-shadow:0 18px 40px rgba(236,72,153,.48)}
+      .dock-chat .dock-ic::after{
+        content:"";position:absolute;right:-1px;bottom:-1px;width:12px;height:12px;border-radius:50%;
+        background:#2fd68f;border:2.5px solid #fff;
+      }
+      @keyframes dockFloat{0%,100%{translate:0 0}50%{translate:0 -5px}}
+      .dock-teaser{
+        max-width:250px;background:#fff;color:var(--ink);border:1px solid #f3d9c8;border-radius:18px 18px 6px 18px;
+        padding:13px 36px 13px 16px;font-size:14.5px;font-weight:700;line-height:1.45;position:relative;
+        box-shadow:0 20px 44px rgba(124,58,237,.22);cursor:pointer;text-align:left;font-family:inherit;
+        animation:chipIn .6s cubic-bezier(.34,1.4,.64,1) both;
+      }
+      .dock-teaser small{display:block;color:var(--muted);font-weight:600;font-size:13px;margin-top:2px}
+      .dock-teaser .dt-close{
+        position:absolute;top:6px;right:6px;width:28px;height:28px;min-height:28px;border:0;border-radius:50%;
+        background:var(--surface2);color:var(--muted);font-size:16px;font-weight:800;cursor:pointer;line-height:1;
+      }
+      @media(max-width:640px){
+        .dock{right:12px;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+        .dock-btn{font-size:15px;padding:8px 16px 8px 8px;min-height:52px}
+        .dock-ic{width:35px;height:35px}
+        .dock-teaser{max-width:min(240px,72vw)}
+      }
+
+      /* ---------- AI chatbot widget window ---------- */
+      .chat-widget{
+        position:fixed;right:18px;z-index:95;
+        bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+        width:min(394px,calc(100vw - 24px));
+        height:min(624px,calc(100dvh - 36px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))));
+        background:#fff;border:1px solid #f3d9c8;border-radius:28px;overflow:hidden;
+        display:flex;flex-direction:column;
+        box-shadow:0 36px 84px rgba(124,58,237,.34),0 16px 36px rgba(244,83,63,.20);
+        transform-origin:100% 100%;
+      }
+      .chat-widget[hidden]{display:none}
+      .chat-widget.open{animation:widgetIn .42s cubic-bezier(.34,1.3,.64,1) both}
+      @keyframes widgetIn{from{opacity:0;transform:translateY(26px) scale(.92)}to{opacity:1;transform:none}}
+      @media(max-width:640px){
+        .chat-widget{
+          right:10px;left:10px;width:auto;border-radius:24px;
+          bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+          height:min(660px,calc(100dvh - 20px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))));
+        }
+      }
+      .cw-head{
+        display:flex;align-items:center;gap:12px;padding:15px 16px;color:#fff;flex:none;
+        background:linear-gradient(120deg,#f4533f,#ec4899 52%,#7c3aed);
+      }
+      .cw-avatar{
+        width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;position:relative;
+        background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.55);
+      }
+      .cw-avatar svg{width:26px;height:26px}
+      .cw-avatar::after{content:"";position:absolute;right:0;bottom:0;width:12px;height:12px;border-radius:50%;background:#2fd68f;border:2.5px solid #fff}
+      .cw-who{flex:1;min-width:0;line-height:1.3}
+      .cw-who b{display:flex;align-items:center;gap:8px;font-size:17px;flex-wrap:wrap}
+      .cw-demo{background:#fff;color:#c2265f;font-size:11px;font-weight:800;letter-spacing:.08em;padding:2px 9px;border-radius:999px}
+      .cw-who small{display:block;font-size:13px;font-weight:600;opacity:.92}
+      .cw-close{
+        width:40px;height:40px;min-height:40px;flex:none;border:0;border-radius:50%;cursor:pointer;
+        background:rgba(255,255,255,.2);color:#fff;font-size:20px;font-weight:800;line-height:1;
+        transition:transform .25s cubic-bezier(.34,1.56,.64,1),background .25s ease;
+      }
+      .cw-close:hover{background:rgba(255,255,255,.34);transform:rotate(90deg)}
+      .cw-body{
+        flex:1;overflow-y:auto;padding:16px 14px 10px;display:flex;flex-direction:column;gap:9px;
+        background:
+          radial-gradient(320px 200px at 100% 0%,rgba(255,107,87,.14),transparent 65%),
+          radial-gradient(300px 220px at 0% 100%,rgba(124,58,237,.12),transparent 65%),
+          #fff6ec;
+        scroll-behavior:smooth;overscroll-behavior:contain;
+      }
+      .wmsg{
+        max-width:86%;padding:10px 14px;border-radius:18px;font-size:15.5px;line-height:1.5;
+        white-space:pre-line;word-wrap:break-word;animation:msgIn .42s cubic-bezier(.34,1.35,.64,1) both;
+      }
+      .wmsg.bot{background:#fff;border:1px solid #f3e2d2;border-bottom-left-radius:6px;align-self:flex-start;box-shadow:0 4px 14px rgba(124,58,237,.08);transform-origin:0 100%}
+      .wmsg.user{background:linear-gradient(135deg,#8b46f0,#7c3aed);color:#fff;border-bottom-right-radius:6px;align-self:flex-end;transform-origin:100% 100%}
+      .wmsg .wtime{display:block;text-align:right;font-size:11px;opacity:.62;margin-top:3px}
+      .w-actions{display:flex;flex-wrap:wrap;gap:8px;align-self:flex-start;max-width:92%;animation:msgIn .42s ease both}
+      .w-action{
+        display:inline-flex;align-items:center;gap:7px;text-decoration:none;cursor:pointer;font-family:inherit;
+        font-weight:800;font-size:14px;border-radius:999px;padding:9px 15px;min-height:40px;
+        border:1.5px solid var(--violet);color:var(--violet);background:#fff;
+        transition:transform .2s cubic-bezier(.34,1.56,.64,1),background .2s ease;
+      }
+      .w-action:hover{transform:translateY(-2px);background:var(--blue-soft)}
+      .w-action.wa{border-color:#128c4a;color:#fff;background:#128c4a}
+      .w-action.wa:hover{background:#0e7a3f}
+      .w-action svg{width:16px;height:16px;flex:none}
+      .w-typing{
+        align-self:flex-start;background:#fff;border:1px solid #f3e2d2;border-radius:18px;border-bottom-left-radius:6px;
+        padding:13px 16px;display:flex;gap:5px;align-items:center;
+      }
+      .w-typing i{width:7px;height:7px;border-radius:50%;background:var(--coral);animation:blink 1s infinite}
+      .w-typing i:nth-child(2){animation-delay:.18s;background:#ec4899}
+      .w-typing i:nth-child(3){animation-delay:.36s;background:var(--violet)}
+      .cw-quick{display:flex;flex-wrap:wrap;gap:8px;padding:10px 14px 2px;background:#fff6ec;flex:none}
+      .cw-chip{
+        appearance:none;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;
+        border:1.5px solid rgba(236,72,153,.55);color:#c2265f;background:#fff;
+        border-radius:999px;padding:8px 14px;min-height:38px;
+        transition:transform .2s cubic-bezier(.34,1.56,.64,1),background .2s ease;
+      }
+      .cw-chip:hover{transform:translateY(-2px);background:#fde7f3}
+      .cw-chip:active{transform:scale(.95)}
+      .cw-input{display:flex;gap:9px;padding:11px 14px 13px;background:#fff6ec;flex:none}
+      .cw-input input{
+        flex:1;min-width:0;border:1.5px solid #efd5c4;border-radius:999px;padding:12px 17px;
+        font-family:inherit;font-size:16px;background:#fff;color:var(--ink);outline:none;min-height:48px;
+      }
+      .cw-input input:focus{border-color:var(--violet)}
+      .cw-send{
+        flex:none;width:48px;height:48px;min-height:48px;border-radius:50%;border:0;cursor:pointer;
+        background:var(--grad);display:grid;place-items:center;box-shadow:0 10px 22px rgba(236,72,153,.4);
+        transition:transform .25s cubic-bezier(.34,1.56,.64,1),opacity .2s ease;
+      }
+      .cw-send:hover{transform:scale(1.09) rotate(-8deg)}
+      .cw-send[disabled]{opacity:.5;cursor:wait;transform:none}
+      .cw-send svg{width:21px;height:21px}
+      .cw-foot{flex:none;text-align:center;font-size:12.5px;font-weight:600;color:var(--muted);background:#fff6ec;padding:0 14px 10px}
+      .cw-foot a{color:#0e7a3f;font-weight:800;text-decoration:none}
+      .cw-foot a:hover{text-decoration:underline}
  </style>
  </head>
  <body>
@@ -1307,6 +1522,13 @@
  <button class="btn" type="button" data-scenario="price">Price জিজ্ঞাসা</button>
  <button class="btn" type="button" data-scenario="booking">Booking / Serial</button>
  <button class="btn" type="button" data-scenario="handoff">কঠিন প্রশ্ন হলে?</button>
+ </div>
+
+ <div class="hero-contact">
+ <span class="hc-label">যোগাযোগ করুন:</span>
+ <a class="btn wa-green" href="https://wa.me/8801608941748?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%21%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20AI%20Chatbot%20/%20Automation-%E0%A6%8F%E0%A6%B0%20free%20demo%20%E0%A6%A8%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A7%87%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.8-2.3-1-1 .8a6.8 6.8 0 0 1-1.7-1.7l.8-1-1-2.3z"/></svg>WhatsApp: 01608941748</a>
+ <a class="btn" href="tel:+8801608941748"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.72 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.59 2.81.72A2 2 0 0 1 22 16.92z"/></svg>Call করুন</a>
+ <button class="btn" type="button" data-open-chat><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4M8 4h8"/><circle cx="9" cy="13.5" r="1" fill="currentColor"/><circle cx="15" cy="13.5" r="1" fill="currentColor"/></svg>AI Chatbot Demo</button>
  </div>
 
  <p class="work-label">আমরা ঠিক যা যা করে দিই <span>— ৩ ধরনের কাজ:</span></p>
@@ -1867,17 +2089,26 @@
           <div class="contact-copy">
             <p class="kicker">যোগাযোগ</p>
             <h2>আপনার business-এর জন্য demo চান?</h2>
-            <p>ছোট্ট form-টা পূরণ করুন — WhatsApp-এ পাঠানোর মতো করে message তৈরি হয়ে যাবে। Copy করে পাঠালেই হবে, বাকি কথা সেখানেই হবে।</p>
+            <p>সরাসরি WhatsApp-এ message দিন, call করুন, অথবা পাশের form-টা পূরণ করুন — form submit করলেই WhatsApp খুলে যাবে, message তৈরি থাকবে, শুধু Send চাপলেই হবে।</p>
+            <div class="contact-direct">
+              <span class="cd-label">WhatsApp / Call — এই number-এই যোগাযোগ করুন</span>
+              <a class="cd-number" href="tel:+8801608941748">01608941748</a>
+              <p>Free demo, package-এর দাম বা setup নিয়ে যেকোনো প্রশ্ন — WhatsApp-এ লিখলেই উত্তর পাবেন।</p>
+              <div class="cd-actions">
+                <a class="btn wa-green" href="https://wa.me/8801608941748?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%21%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20AI%20Chatbot%20/%20Automation-%E0%A6%8F%E0%A6%B0%20free%20demo%20%E0%A6%A8%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A7%87%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.8-2.3-1-1 .8a6.8 6.8 0 0 1-1.7-1.7l.8-1-1-2.3z"/></svg>WhatsApp-এ message দিন</a>
+                <a class="btn" href="tel:+8801608941748"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.72 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.59 2.81.72A2 2 0 0 1 22 16.92z"/></svg>Call করুন</a>
+              </div>
+            </div>
             <ul class="contact-points">
               <li><span class="checkmark">✓</span>আগে ফ্রি demo chatbot, পছন্দ হলেই package</li>
               <li><span class="checkmark">✓</span>আপনার product আর price দিয়েই AI শেখানো হবে</li>
               <li><span class="checkmark">✓</span>Technical কিছু আপনাকে করতে হবে না</li>
             </ul>
           </div>
-          <form class="contact-form" id="contactForm">
+          <form class="contact-form" id="contactForm" novalidate>
             <div class="form-row">
-              <label>আপনার নাম <span class="req">*</span><input type="text" id="cName" placeholder="যেমন: রহিম উদ্দিন" autocomplete="name" required /></label>
-              <label>WhatsApp number <span class="req">*</span><input type="tel" id="cPhone" placeholder="01XXXXXXXXX" autocomplete="tel" inputmode="tel" required /></label>
+              <label><span>আপনার নাম <span class="req">*</span></span><input type="text" id="cName" placeholder="যেমন: রহিম উদ্দিন" autocomplete="name" required aria-describedby="cNameErr" /><span class="field-error" id="cNameErr" role="alert"></span></label>
+              <label><span>আপনার WhatsApp number <span class="req">*</span></span><input type="tel" id="cPhone" placeholder="01XXXXXXXXX" autocomplete="tel" inputmode="tel" required aria-describedby="cPhoneErr" /><span class="field-error" id="cPhoneErr" role="alert"></span></label>
             </div>
             <label>Business / Page-এর নাম<input type="text" id="cBiz" placeholder="যেমন: Rahim Fashion House" autocomplete="organization" /></label>
             <label>Business-এর ধরন
@@ -1896,29 +2127,73 @@
               </select>
             </label>
             <label>আর কিছু জানাতে চাইলে<textarea id="cMsg" rows="3" placeholder="যেমন: আমার Facebook Page-এ প্রতিদিন অনেক message আসে…"></textarea></label>
-            <p class="form-hint">Form পূরণ করলেই WhatsApp-এ পাঠানোর মতো message তৈরি হয়ে যাবে — copy করে পাঠালেই হবে।</p>
-            <button class="btn wa-btn" type="submit"><span class="wa-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.8-2.3-1-1 .8a6.8 6.8 0 0 1-1.7-1.7l.8-1-1-2.3z"/></svg></span>WhatsApp message তৈরি করুন</button>
+            <p class="form-hint">Submit করলেই WhatsApp খুলবে 01608941748 number-এ — message তৈরি থাকবে, শুধু Send চাপুন।</p>
+            <button class="btn wa-btn" type="submit"><span class="wa-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.8-2.3-1-1 .8a6.8 6.8 0 0 1-1.7-1.7l.8-1-1-2.3z"/></svg></span>WhatsApp-এ পাঠান</button>
             <div class="contact-out" id="contactOut" hidden>
-              <p class="co-label">আপনার message তৈরি:</p>
+              <p class="co-label">আপনার message তৈরি — WhatsApp খুলেছে কিনা দেখুন:</p>
               <pre id="contactText"></pre>
-              <button class="btn primary" type="button" id="copyMsg">Message copy করুন</button>
-              <span class="copy-ok" id="copyOk" aria-live="polite"></span>
+              <div class="co-actions">
+                <a class="btn wa-green" id="waOpenLink" href="https://wa.me/8801608941748" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.8-2.3-1-1 .8a6.8 6.8 0 0 1-1.7-1.7l.8-1-1-2.3z"/></svg>WhatsApp খুলুন</a>
+                <button class="btn" type="button" id="copyMsg">Message copy করুন</button>
+                <span class="copy-ok" id="copyOk" aria-live="polite"></span>
+              </div>
             </div>
           </form>
         </div>
 
  <div class="cta">
  <h2>Demo-টা আবার নিজে চালিয়ে দেখুন</h2>
- <p>উপরের chat-এ নিজে লিখে test করুন, automation flow চালান — পছন্দ হলে আপনার business-এর জন্যও ঠিক এভাবেই setup করে দেওয়া যাবে।</p>
+ <p>উপরের chat-এ নিজে লিখে test করুন, automation flow চালান — পছন্দ হলে আপনার business-এর জন্যও ঠিক এভাবেই setup করে দেওয়া যাবে। প্রশ্ন থাকলে WhatsApp-এ লিখুন, অথবা এই page-এর AI chatbot-কেই জিজ্ঞাসা করুন।</p>
+ <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">
  <a class="btn primary" href="#demo" style="display:inline-block;text-decoration:none">↑ Live Demo-তে ফিরে যান</a>
+ <a class="btn wa-green" href="https://wa.me/8801608941748?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%21%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20AI%20Chatbot%20/%20Automation-%E0%A6%8F%E0%A6%B0%20free%20demo%20%E0%A6%A8%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A7%87%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:9px;text-decoration:none"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="19" height="19" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.8-2.3-1-1 .8a6.8 6.8 0 0 1-1.7-1.7l.8-1-1-2.3z"/></svg>WhatsApp: 01608941748</a>
+ <button class="btn" type="button" data-open-chat style="display:inline-flex;align-items:center;gap:9px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="19" height="19" aria-hidden="true"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4M8 4h8"/><circle cx="9" cy="13.5" r="1" fill="currentColor"/><circle cx="15" cy="13.5" r="1" fill="currentColor"/></svg>AI Chatbot-কে জিজ্ঞাসা করুন</button>
+ </div>
  </div>
  </div>
  </section>
 
- <div class="sticky-bar" id="stickyBar">
-      <a href="#demo" class="sb-ghost">Live Demo</a>
-      <a href="#contact" class="sb-main">যোগাযোগ করুন</a>
+ <div class="sticky-bar" id="stickyBar" aria-hidden="true">
+      <a href="#demo" class="sb-ghost" tabindex="-1">Live Demo</a>
+      <a href="#contact" class="sb-main" tabindex="-1">যোগাযোগ করুন</a>
     </div>
+
+ <!-- ================= FLOATING DOCK + AI CHATBOT WIDGET ================= -->
+ <div class="dock" id="dock">
+   <div class="dock-teaser" id="dockTeaser" role="button" tabindex="0" aria-label="AI chatbot-এর message — খুলতে click করুন" hidden>
+     আসসালামু আলাইকুম! দাম বা free demo নিয়ে প্রশ্ন আছে?
+     <small>আমি এই website-এর AI chatbot — আমাকে জিজ্ঞাসা করুন</small>
+     <button class="dt-close" id="teaserClose" type="button" aria-label="বন্ধ করুন">×</button>
+   </div>
+   <a class="dock-btn dock-wa" href="https://wa.me/8801608941748?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%21%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20AI%20Chatbot%20/%20Automation-%E0%A6%8F%E0%A6%B0%20free%20demo%20%E0%A6%A8%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A7%87%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener" aria-label="WhatsApp-এ message দিন, number 01608941748">
+     <span class="dock-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.8-2.3-1-1 .8a6.8 6.8 0 0 1-1.7-1.7l.8-1-1-2.3z"/></svg></span>
+     <span>WhatsApp<small>01608941748</small></span>
+   </a>
+   <button class="dock-btn dock-chat" id="chatFab" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="chatWidget" aria-label="AI chatbot খুলুন">
+     <span class="dock-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4M8 4h8"/><circle cx="9" cy="13.5" r="1" fill="#fff"/><circle cx="15" cy="13.5" r="1" fill="#fff"/></svg></span>
+     <span>AI Chatbot<small>প্রশ্ন করুন · Demo</small></span>
+   </button>
+ </div>
+
+ <div class="chat-widget" id="chatWidget" role="dialog" aria-modal="false" aria-label="AI chatbot demo" hidden>
+   <div class="cw-head">
+     <span class="cw-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4M8 4h8"/><circle cx="9" cy="13.5" r="1" fill="#fff"/><circle cx="15" cy="13.5" r="1" fill="#fff"/></svg></span>
+     <div class="cw-who">
+       <b>AI Assistant <span class="cw-demo">DEMO</span></b>
+       <small id="cwStatus">online · সাথে সাথে reply দেয়</small>
+     </div>
+     <button class="cw-close" id="chatClose" type="button" aria-label="Chat বন্ধ করুন">×</button>
+   </div>
+   <div class="cw-body" id="cwBody" aria-live="polite"></div>
+   <div class="cw-quick" id="cwQuick" aria-label="Quick প্রশ্ন"></div>
+   <form class="cw-input" id="cwForm">
+     <input id="cwText" type="text" placeholder="লিখুন… যেমন: দাম কত?" autocomplete="off" maxlength="300" aria-label="AI chatbot-কে message লিখুন" />
+     <button class="cw-send" id="cwSend" type="submit" aria-label="Message পাঠান">
+       <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M3.4 20.4 21.8 12 3.4 3.6l-.01 6.53L14 12 3.39 13.87z"/></svg>
+     </button>
+   </form>
+   <p class="cw-foot">মানুষের সাথে কথা বলতে: <a href="https://wa.me/8801608941748" target="_blank" rel="noopener">WhatsApp 01608941748</a> · <a href="tel:+8801608941748">Call করুন</a></p>
+ </div>
 
  <footer class="site-footer">
  <div class="wrap">
@@ -1951,10 +2226,20 @@
  <li><a href="#contact">যোগাযোগ করুন</a></li>
  </ul>
  </div>
+ <div class="footer-contact">
+ <h3>যোগাযোগ</h3>
+ <a class="fc-number" href="tel:+8801608941748">01608941748</a>
+ <p>WhatsApp বা call — free demo আর package নিয়ে যেকোনো প্রশ্ন করুন।</p>
+ <div class="fc-actions">
+ <a class="btn wa-green" href="https://wa.me/8801608941748?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%21%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20AI%20Chatbot%20/%20Automation-%E0%A6%8F%E0%A6%B0%20free%20demo%20%E0%A6%A8%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A7%87%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.8-2.3-1-1 .8a6.8 6.8 0 0 1-1.7-1.7l.8-1-1-2.3z"/></svg>WhatsApp</a>
+ <a class="btn" href="tel:+8801608941748"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.72 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.59 2.81.72A2 2 0 0 1 22 16.92z"/></svg>Call</a>
+ <button class="btn" type="button" data-open-chat><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4M8 4h8"/><circle cx="9" cy="13.5" r="1" fill="currentColor"/><circle cx="15" cy="13.5" r="1" fill="currentColor"/></svg>AI Chatbot</button>
+ </div>
+ </div>
  </div>
  <div class="footer-bottom">
  <span>© <span id="yearNow">2026</span> AI Automation — Chatbot · Integration · Setup Service</span>
- <span>আগে demo, পছন্দ হলেই setup</span>
+ <span>যোগাযোগ: <a href="https://wa.me/8801608941748" target="_blank" rel="noopener" style="color:#0e7a3f;font-weight:800;text-decoration:none">WhatsApp 01608941748</a> · আগে demo, পছন্দ হলেই setup</span>
  </div>
  </div>
  </footer>
@@ -2407,7 +2692,7 @@
  setTimeout(function () {
  document.querySelectorAll(
  ".hero .tag,.hero h1,.hero .sub,.service-row .service,.try-label," +
- ".scenario-row .btn:not(.primary),.hero-points li,.chan-switch,.hero .live-log,.stat-strip .cell"
+ ".scenario-row .btn:not(.primary),.hero-points li,.hero-contact,.chan-switch,.hero .live-log,.stat-strip .cell"
  ).forEach(function (el) { el.style.animation = "none"; });
  var primary = document.querySelector(".hero .btn.primary");
  if (primary) primary.style.animation = "ctaPulse 2.8s ease-in-out infinite";
@@ -2663,26 +2948,59 @@
             if(sel) sel.value=a.getAttribute("data-package-link");
           });
         });
+        function fieldError(input,errEl,message){
+          if(message){
+            errEl.textContent=message; errEl.classList.add("show");
+            input.setAttribute("aria-invalid","true");
+          }else{
+            errEl.textContent=""; errEl.classList.remove("show");
+            input.removeAttribute("aria-invalid");
+          }
+          return !message;
+        }
+        function validBdPhone(raw){
+          var digits=raw.replace(/[^\d]/g,"");
+          if(digits.indexOf("880")===0) digits="0"+digits.slice(3);
+          return /^01[3-9]\d{8}$/.test(digits) ? digits : null;
+        }
+        ["cName","cPhone"].forEach(function(id){
+          var input=document.getElementById(id);
+          if(input) input.addEventListener("input",function(){
+            fieldError(input,document.getElementById(id+"Err"),"");
+          });
+        });
         if(form) form.addEventListener("submit",function(e){
           e.preventDefault();
-          var name=document.getElementById("cName").value.trim();
-          var phone=document.getElementById("cPhone").value.trim();
+          var nameInput=document.getElementById("cName");
+          var phoneInput=document.getElementById("cPhone");
+          var name=nameInput.value.trim();
+          var phoneRaw=phoneInput.value.trim();
+          var phone=validBdPhone(phoneRaw);
+          var nameOk=fieldError(nameInput,document.getElementById("cNameErr"),
+            name.length>=2 ? "" : "আপনার নামটা লিখুন (কমপক্ষে ২ অক্ষর)।");
+          var phoneOk=fieldError(phoneInput,document.getElementById("cPhoneErr"),
+            phone ? "" : "সঠিক WhatsApp number দিন — যেমন 01XXXXXXXXX (১১ digit)।");
+          if(!nameOk){ nameInput.focus(); return; }
+          if(!phoneOk){ phoneInput.focus(); return; }
           var biz=document.getElementById("cBiz").value.trim();
           var type=document.getElementById("cType").value;
           var pack=document.getElementById("cPackage").value;
           var chan=document.getElementById("cChannel").value;
           var msg=document.getElementById("cMsg").value.trim();
-          var text="আসসালামু আলাইকুম! আমি "+(name||"—")+"।"
+          var text="আসসালামু আলাইকুম! আমি "+name+"।"
             +(biz?"\nBusiness: "+biz:"")
             +"\nBusiness-এর ধরন: "+type
             +"\nআমি AI Chatbot + Automation-এর demo দেখতে চাই।"
             +"\nPackage: "+pack
             +"\nCustomer message দেয়: "+chan
-            +"\nআমার WhatsApp: "+(phone||"—")
+            +"\nআমার WhatsApp: "+phone
             +(msg?"\n"+msg:"");
+          var waUrl="https://wa.me/8801608941748?text="+encodeURIComponent(text);
           document.getElementById("contactText").textContent=text;
+          document.getElementById("waOpenLink").href=waUrl;
           var out=document.getElementById("contactOut"); out.hidden=false;
           document.getElementById("copyOk").textContent="";
+          window.open(waUrl,"_blank","noopener");
           out.scrollIntoView({behavior:reduced?"auto":"smooth",block:"nearest"});
         });
         var copyBtn=document.getElementById("copyMsg");
@@ -2772,6 +3090,295 @@
               });
               card.addEventListener("pointerleave", function () { card.style.transform = ""; });
             });
+        }
+      })();
+    </script>
+    <script>
+      /* ---------- v8: site-এর নিজের AI chatbot widget (demo) ---------- */
+      (function () {
+        "use strict";
+        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var WA_NUMBER = "01608941748";
+        var WA_LINK = "https://wa.me/8801608941748";
+        var widget = document.getElementById("chatWidget");
+        var fab = document.getElementById("chatFab");
+        var body = document.getElementById("cwBody");
+        var quick = document.getElementById("cwQuick");
+        var form = document.getElementById("cwForm");
+        var input = document.getElementById("cwText");
+        var sendBtn = document.getElementById("cwSend");
+        var status = document.getElementById("cwStatus");
+        var teaser = document.getElementById("dockTeaser");
+        if (!widget || !fab || !body) return;
+
+        var opened = false, greeted = false, busy = false, queue = [], lastOpener = null, teaserTimer = null;
+
+        function nowTime() {
+          var d = new Date(), h = d.getHours(), m = d.getMinutes();
+          var ap = h >= 12 ? "PM" : "AM"; h = h % 12 || 12;
+          return h + ":" + (m < 10 ? "0" : "") + m + " " + ap;
+        }
+        function scrollDown() { body.scrollTop = body.scrollHeight; }
+        function waAction(label, text) {
+          return { label: label || ("WhatsApp: " + WA_NUMBER), href: WA_LINK + "?text=" + encodeURIComponent(text || "আসসালামু আলাইকুম! আমি AI Chatbot / Automation নিয়ে জানতে চাই।"), wa: true };
+        }
+        var CHIPS_MAIN = ["দাম কত?", "Free demo কিভাবে পাবো?", "Setup কিভাবে হয়?", "কত দিন লাগবে?", "কোন channel-এ হবে?", "WhatsApp-এ কথা বলি"];
+        var CHIPS_PRICE = ["Basic-এ কি কি আছে?", "Standard-এ কি কি আছে?", "Premium-এ কি কি আছে?", "Free demo কিভাবে পাবো?", "WhatsApp-এ কথা বলি"];
+        var CHIPS_AFTER = ["দাম কত?", "Free demo কিভাবে পাবো?", "Setup কিভাবে হয়?", "WhatsApp-এ কথা বলি"];
+
+        function brain(raw) {
+          var s = " " + raw.toLowerCase().trim() + " ";
+          function has(re) { return re.test(s); }
+
+          if (has(/তুমি কে|আপনি কে|who are you|robot|রোবট|real ai|আসল ai|মানুষ নাকি/))
+            return { text: "আমি এই website-এর AI Assistant — একটা demo chatbot, যাতে আপনি নিজে test করে দেখতে পারেন chatbot কিভাবে উত্তর দেয়।\n\nআপনার business-এর জন্য setup করা chatbot আপনার নিজের product, price আর নিয়ম শিখে customer-কে উত্তর দিবে। মানুষের সাথে কথা বলতে চাইলে WhatsApp করুন: " + WA_NUMBER,
+              actions: [waAction()], chips: CHIPS_MAIN };
+
+          if (has(/whatsapp|হোয়াটসঅ্যাপ|ওয়াটসঅ্যাপ/) && has(/chatbot|setup|channel|connect|হবে|hobe|বসানো|চালু/))
+            return { text: "হ্যাঁ, WhatsApp-এ chatbot setup হয়। এছাড়া Facebook Messenger আর Website-এও একই AI বসানো যায় — customer যেখানেই message দিক, AI reply দিবে, order / booking নিবে।\n\nBasic-এ একটা channel, Standard-এ Facebook + WhatsApp, Premium-এ সব channel।",
+              actions: [{ label: "Package গুলো দেখুন", act: "packages" }, waAction()], chips: CHIPS_PRICE };
+
+          if (has(/যোগাযোগ|contact|মানুষ|manush|human|owner|মালিক|কথা বল|call|কল|phone number|নম্বর|number|whatsapp|হোয়াটসঅ্যাপ/))
+            return { text: "অবশ্যই! সরাসরি যোগাযোগ করুন:\n\nWhatsApp / Call: " + WA_NUMBER + "\n\nনিচের button-এ click করলেই WhatsApp খুলবে, message তৈরি থাকবে। অথবা page-এর যোগাযোগ form-টাও পূরণ করতে পারেন।",
+              actions: [waAction(), { label: "Call করুন", href: "tel:+8801608941748" }, { label: "যোগাযোগ form", act: "contact" }], chips: CHIPS_AFTER };
+
+          if (has(/free|ফ্রি|demo|ডেমো|try|ট্রাই|test করে|আগে দেখ/))
+            return { text: "টাকা দেওয়ার আগেই free demo পাবেন।\n\nআপনার নিজের product আর price দিয়ে ছোট একটা demo chatbot বানিয়ে দেওয়া হবে। নিজে message দিয়ে test করুন — পছন্দ হলেই কেবল package নিবেন, না হলে কোনো টাকাই লাগবে না।\n\nDemo চাইতে WhatsApp-এ লিখুন, অথবা form পূরণ করুন:",
+              actions: [waAction("Free demo চাই — WhatsApp", "আসসালামু আলাইকুম! আমি free demo chatbot try করতে চাই।"), { label: "Form পূরণ করি", act: "demo-form" }], chips: CHIPS_AFTER };
+
+          if (has(/basic|বেসিক|1499|১,?৪৯৯|১৪৯৯/))
+            return { text: "Basic package — ৳1,499 (একবারের setup)\n\n• একটা channel-এ AI chatbot (যেমন Facebook Page)\n• Price, delivery আর সাধারণ প্রশ্নের auto reply\n• Bangla + English দুই ভাষাতেই উত্তর\n• কঠিন প্রশ্নে owner-কে notify\n\nআগে free demo চালিয়ে দেখে তারপর সিদ্ধান্ত নিতে পারবেন।",
+              actions: [{ label: "Package গুলো দেখুন", act: "packages" }, waAction("Basic নিয়ে কথা বলি", "আসসালামু আলাইকুম! আমি Basic package (৳1,499) নিয়ে জানতে চাই।")], chips: CHIPS_PRICE };
+
+          if (has(/standard|স্ট্যান্ডার্ড|2999|২,?৯৯৯|২৯৯৯/))
+            return { text: "Standard package — ৳2,999 (একবারের setup) — সবচেয়ে বেশি নেওয়া হয়\n\n• Facebook + WhatsApp, দুই channel-এই chatbot\n• Chat-এই order / booking নেওয়া\n• Order auto save হবে Google Sheet-এ\n• নতুন order এলেই phone-এ alert\n\nআগে free demo চালিয়ে দেখে তারপর সিদ্ধান্ত নিতে পারবেন।",
+              actions: [{ label: "Package গুলো দেখুন", act: "packages" }, waAction("Standard নিয়ে কথা বলি", "আসসালামু আলাইকুম! আমি Standard package (৳2,999) নিয়ে জানতে চাই।")], chips: CHIPS_PRICE };
+
+          if (has(/premium|প্রিমিয়াম|5999|৫,?৯৯৯|৫৯৯৯/))
+            return { text: "Premium package — ৳5,999 (একবারের setup)\n\n• সব channel — Facebook, WhatsApp আর Website chatbot\n• Standard package-এর সবকিছু\n• Customer-কে payment link auto পাঠানো\n• Dashboard report — সব হিসাব এক screen-এ\n• Priority support\n\nআগে free demo চালিয়ে দেখে তারপর সিদ্ধান্ত নিতে পারবেন।",
+              actions: [{ label: "Package গুলো দেখুন", act: "packages" }, waAction("Premium নিয়ে কথা বলি", "আসসালামু আলাইকুম! আমি Premium package (৳5,999) নিয়ে জানতে চাই।")], chips: CHIPS_PRICE };
+
+          if (has(/monthly|care|মাসিক|499|৪৯৯|maintenance|দেখভাল/))
+            return { text: "Monthly Care — মাসে ৳499\n\nনতুন product / price setup, যেকোনো update আর সমস্যা হলে fix — সব দেখভাল করা হবে। আপনাকে technical কিছুই করতে হবে না, chatbot সবসময় updated থাকবে।",
+              actions: [{ label: "Package গুলো দেখুন", act: "packages" }, waAction()], chips: CHIPS_PRICE };
+
+          if (has(/payment|পেমেন্ট|bkash|বিকাশ|nagad|নগদ|টাকা দিব|টাকা পাঠা|pay কর/))
+            return { text: "আপনার customer-দের payment-এর জন্য chatbot bKash / Nagad / Card payment link auto পাঠাতে পারবে (Premium package-এ)।\n\nআর package-এর টাকা দেওয়ার আগে free demo — পছন্দ হলেই কেবল setup-এর টাকা। Payment-এর বিস্তারিত WhatsApp-এ confirm করে নেওয়া যাবে: " + WA_NUMBER,
+              actions: [waAction()], chips: CHIPS_AFTER };
+
+          if (has(/দাম|dam|price|cost|package|প্যাকেজ|খরচ|টাকা কত|koto taka|কত টাকা|charge|চার্জ/))
+            return { text: "আমাদের package গুলো:\n\n• Basic — ৳1,499 (একবারের setup, একটা channel)\n• Standard — ৳2,999 (Facebook + WhatsApp, order + Sheet save)\n• Premium — ৳5,999 (সব channel, payment link, dashboard)\n• Monthly Care — ৳499/মাস (update + fix + দেখভাল)\n\nসব package-এর আগেই free demo — আগে চালিয়ে দেখুন, পছন্দ হলেই টাকা। কোনটা নিয়ে বিস্তারিত জানতে চান?",
+              actions: [{ label: "Package গুলো দেখুন", act: "packages" }, waAction("দাম নিয়ে কথা বলি", "আসসালামু আলাইকুম! Package-এর দাম আর setup নিয়ে জানতে চাই।")], chips: CHIPS_PRICE };
+
+          if (has(/কত দিন|কতদিন|how long|delivery time|setup time|সময় লাগ|কবে পাব|কবে চালু|deadline|তাড়াতাড়ি/))
+            return { text: "Setup-এর সময় package আর channel অনুযায়ী বদলায় — একটা channel-এর Basic setup সবচেয়ে দ্রুত হয়, Premium-এ সব channel + payment + dashboard থাকায় একটু বেশি সময় লাগে।\n\nপ্রক্রিয়াটা এমন: আগে free demo, পছন্দ হলে আপনার price list নিয়ে AI শেখানো, তারপর একসাথে test করে live। আপনার business অনুযায়ী exact delivery date WhatsApp-এ confirm করে দেওয়া হবে: " + WA_NUMBER,
+              actions: [waAction("Setup-এর সময় জানতে চাই", "আসসালামু আলাইকুম! Setup করতে কত দিন লাগবে জানতে চাই।"), { label: "Setup process দেখুন", act: "setup" }], chips: CHIPS_AFTER };
+
+          if (has(/কিভাবে|কীভাবে|how|setup|সেটআপ|শুরু|start|করতে চাই|নিতে চাই|order কর|কিনতে|process|ধাপ/))
+            return { text: "Setup মাত্র ৪ ধাপে, আপনাকে technical কিছুই করতে হবে না:\n\n১) Channel connect — আপনার WhatsApp / Facebook Page / Website-এর সাথে AI connect\n২) AI-কে শেখানো — আপনার product, price, delivery নিয়ম শেখানো হয় (আপনার কাজ শুধু price list পাঠানো)\n৩) Automation চালু — order Sheet-এ save, payment link, owner alert auto\n৪) Test + live — একসাথে test করে তারপর customer-এর জন্য চালু\n\nশুরু করতে আগে free demo নিন:",
+              actions: [waAction("Free demo দিয়ে শুরু করি", "আসসালামু আলাইকুম! আমি free demo chatbot দিয়ে শুরু করতে চাই।"), { label: "Form পূরণ করি", act: "demo-form" }], chips: CHIPS_AFTER };
+
+          if (has(/channel|facebook|messenger|website|instagram|page|পেজ|কোথায় কোথায়|কোন কোন/))
+            return { text: "Chatbot বসানো যায়:\n\n• WhatsApp\n• Facebook Messenger (Page)\n• Website chat\n\nআর পেছনে connect হয় Google Sheet, bKash / Nagad payment আর আপনার dashboard / system-এর সাথে।\n\nBasic-এ একটা channel, Standard-এ Facebook + WhatsApp, Premium-এ সবগুলো।",
+              actions: [{ label: "Package গুলো দেখুন", act: "packages" }, waAction()], chips: CHIPS_PRICE };
+
+          if (has(/service|সার্ভিস|কি কি|কী কী|কি কাজ|কী কাজ|what do|automation|integration|কি পাব|কী পাব|সুবিধা/))
+            return { text: "আমরা ৩ ধরনের কাজ করি:\n\n১) AI Chatbot Setup — WhatsApp, Facebook ও Website-এ Bangla/English-এ customer-এর উত্তর, price বলা, order / booking নেওয়া\n২) Business Automation — order save, payment link, reminder, owner alert auto\n৩) AI Integration — আপনার website, Google Sheet, payment আর system-এর সাথে AI connect\n\nদাম শুরু ৳1,499 থেকে, আর আগেই free demo।",
+              actions: [{ label: "Services দেখুন", act: "services" }, waAction()], chips: CHIPS_MAIN };
+
+          if (has(/bangla|বাংলা|english|ইংরেজি|ভাষা|language|banglish/))
+            return { text: "হ্যাঁ, AI Bangla, English আর দুইটা মিশানো লেখা — সবই বুঝে।\n\n\"দাম কত\", \"dam koto\", \"price?\" — তিনটাই বুঝে একই ভাষায় reply দিবে। Voice message শুনেও বুঝতে পারে।",
+              actions: [waAction()], chips: CHIPS_AFTER };
+
+          if (has(/voice|ভয়েস|ছবি|image|photo|picture/))
+            return { text: "হ্যাঁ, দুইটাই পারে:\n\n• Voice message শুনে বুঝে লিখে reply, order-ও নিয়ে নেয়\n• Product-এর ছবি পাঠালে AI চিনে price আর stock জানিয়ে দেয়\n\nPage-এর \"আরো যা যা পারে\" অংশে নিজে চালিয়ে দেখতে পারেন।",
+              actions: [{ label: "Demo গুলো দেখুন", act: "capabilities" }, waAction()], chips: CHIPS_AFTER };
+
+          if (has(/dashboard|sheet|report|হিসাব|data|নিরাপদ|safe|privacy|তথ্য|order save/))
+            return { text: "সব order আর customer-এর তথ্য save হবে আপনার নিজের Google Sheet / dashboard-এ — access শুধু আপনার কাছেই, data আপনার কাছেই থাকে।\n\nDashboard-এ এক screen-এ দেখবেন: কয়টা chat, কয়টা order, কে payment করলো, কত বাকি।",
+              actions: [{ label: "Dashboard উদাহরণ দেখুন", act: "dashboard" }, waAction()], chips: CHIPS_AFTER };
+
+          if (has(/update|আপডেট|বদল|change|নতুন product|নতুন price/))
+            return { text: "কোনো সমস্যা নেই। নতুন price list পাঠালেই AI-এর তথ্য update করে দেওয়া হয় — এরপর থেকে সে নতুন দামই বলবে।\n\nMonthly Care (৳499/মাস) থাকলে এই update, fix আর দেখভাল সব আমরাই করি।",
+              actions: [waAction()], chips: CHIPS_AFTER };
+
+          if (has(/website লাগ|website নাই|website নেই|website ছাড়া|no website/))
+            return { text: "না, website থাকতেই হবে না। শুধু WhatsApp বা Facebook Page দিয়েই শুরু করা যায়।\n\nWebsite থাকলে সেখানেও একই AI chat button বসিয়ে দেওয়া হবে।",
+              actions: [waAction()], chips: CHIPS_AFTER };
+
+          if (has(/দোকান|shop|restaurant|রেস্টুরেন্ট|chamber|doctor|ডাক্তার|clinic|e-?commerce|online page|আমার business|আমার ব্যবসা/))
+            return { text: "Online shop, restaurant, doctor chamber, e-commerce page — সব ধরনের business-এর জন্যই setup হয়। AI-কে আপনার business অনুযায়ী আলাদাভাবে শেখানো হয়: আপনার product, আপনার price, আপনার নিয়ম।\n\nআপনার business-এর ধরনটা WhatsApp-এ জানালে free demo সেভাবেই বানিয়ে দেওয়া হবে:",
+              actions: [{ label: "Use case গুলো দেখুন", act: "usecases" }, waAction("আমার business-এর demo চাই", "আসসালামু আলাইকুম! আমার business-এর জন্য free demo chatbot চাই।")], chips: CHIPS_AFTER };
+
+          if (has(/সালাম|salam|hello|হ্যালো| হাই | hi |hey/))
+            return { text: "ওয়ালাইকুম আসসালাম! আমি এই website-এর AI Assistant (demo)।\n\nPackage-এর দাম, free demo, setup কিভাবে হয় — যেকোনো প্রশ্ন লিখুন, অথবা নিচের button গুলো থেকে বেছে নিন।",
+              actions: [], chips: CHIPS_MAIN };
+
+          if (has(/ধন্যবাদ|thanks|thank you|শুকরিয়া/))
+            return { text: "আপনাকেও ধন্যবাদ! আর কিছু জানতে চাইলে লিখুন।\n\nFree demo নিতে চাইলে WhatsApp করুন: " + WA_NUMBER + " — আগে চালিয়ে দেখুন, পছন্দ হলেই package।",
+              actions: [waAction("Free demo চাই — WhatsApp", "আসসালামু আলাইকুম! আমি free demo chatbot try করতে চাই।")], chips: CHIPS_AFTER };
+
+          if (has(/bye|বাই|আল্লাহ হাফেজ|allah hafez|খোদা হাফেজ/))
+            return { text: "আল্লাহ হাফেজ! যেকোনো সময় আবার আসুন।\n\nযোগাযোগ: WhatsApp / Call " + WA_NUMBER,
+              actions: [waAction()], chips: CHIPS_MAIN };
+
+          return { text: "বুঝেছি! এই প্রশ্নটার সঠিক উত্তর মানুষের কাছ থেকে নেওয়াই ভালো হবে — WhatsApp-এ লিখুন, উত্তর পেয়ে যাবেন: " + WA_NUMBER + "\n\nততক্ষণে দাম, free demo বা setup নিয়ে কিছু জানতে চাইলে নিচের button গুলো ব্যবহার করুন, অথবা নিজে লিখুন।",
+            actions: [waAction("WhatsApp-এ প্রশ্ন করি", "আসসালামু আলাইকুম! আমার একটা প্রশ্ন আছে: " + raw.trim())], chips: CHIPS_MAIN };
+        }
+
+        function addMsg(text, who) {
+          var div = document.createElement("div");
+          div.className = "wmsg " + who;
+          div.textContent = text;
+          var t = document.createElement("span");
+          t.className = "wtime"; t.textContent = nowTime();
+          div.appendChild(t);
+          body.appendChild(div);
+          scrollDown();
+          return div;
+        }
+        function addActions(actions) {
+          if (!actions || !actions.length) return;
+          var row = document.createElement("div");
+          row.className = "w-actions";
+          actions.forEach(function (a) {
+            var el;
+            if (a.href) {
+              el = document.createElement("a");
+              el.href = a.href;
+              if (a.href.indexOf("http") === 0) { el.target = "_blank"; el.rel = "noopener"; }
+            } else {
+              el = document.createElement("button");
+              el.type = "button";
+              el.setAttribute("data-act", a.act);
+            }
+            el.className = "w-action" + (a.wa ? " wa" : "");
+            el.textContent = a.label;
+            row.appendChild(el);
+          });
+          body.appendChild(row);
+          scrollDown();
+        }
+        function renderChips(chips) {
+          quick.innerHTML = "";
+          (chips || CHIPS_MAIN).forEach(function (label) {
+            var b = document.createElement("button");
+            b.type = "button"; b.className = "cw-chip"; b.textContent = label;
+            b.addEventListener("click", function () { send(label); });
+            quick.appendChild(b);
+          });
+        }
+        function botReply(reply) {
+          busy = true; sendBtn.disabled = true;
+          status.textContent = "typing…";
+          var typing = document.createElement("div");
+          typing.className = "w-typing";
+          typing.setAttribute("aria-label", "AI লিখছে");
+          typing.innerHTML = "<i></i><i></i><i></i>";
+          body.appendChild(typing); scrollDown();
+          var delay = reduced ? 80 : Math.min(650 + reply.text.length * 4, 1600);
+          setTimeout(function () {
+            typing.remove();
+            status.textContent = "online · সাথে সাথে reply দেয়";
+            addMsg(reply.text, "bot");
+            addActions(reply.actions);
+            renderChips(reply.chips);
+            requestAnimationFrame(scrollDown);
+            setTimeout(scrollDown, 60);
+            busy = false; sendBtn.disabled = false;
+            if (queue.length) { var next = queue.shift(); botReply(brain(next)); }
+          }, delay);
+        }
+        function send(text) {
+          var v = (text || "").trim();
+          if (!v) return;
+          addMsg(v, "user");
+          if (busy) { queue.push(v); return; }
+          botReply(brain(v));
+        }
+
+        function openChat(opener) {
+          lastOpener = opener || fab;
+          if (teaser) teaser.hidden = true;
+          if (teaserTimer) { clearTimeout(teaserTimer); teaserTimer = null; }
+          widget.hidden = false;
+          widget.classList.remove("open"); void widget.offsetWidth; widget.classList.add("open");
+          fab.setAttribute("aria-expanded", "true");
+          opened = true;
+          if (!greeted) {
+            greeted = true;
+            renderChips(CHIPS_MAIN);
+            botReply({
+              text: "আসসালামু আলাইকুম! আমি এই website-এর AI Assistant (demo) — ঠিক এমন একটা chatbot-ই আপনার business-এর জন্য setup করে দেওয়া হবে।\n\nPackage-এর দাম, free demo, setup কিভাবে হয় — যেকোনো প্রশ্ন লিখুন, অথবা নিচের button থেকে বেছে নিন।",
+              actions: [], chips: CHIPS_MAIN
+            });
+          } else {
+            scrollDown();
+          }
+          if (window.innerWidth > 640) setTimeout(function () { input.focus(); }, reduced ? 0 : 320);
+        }
+        function closeChat() {
+          widget.hidden = true;
+          widget.classList.remove("open");
+          fab.setAttribute("aria-expanded", "false");
+          opened = false;
+          if (lastOpener && lastOpener.focus) lastOpener.focus();
+        }
+
+        fab.addEventListener("click", function () { opened ? closeChat() : openChat(fab); });
+        document.getElementById("chatClose").addEventListener("click", closeChat);
+        document.querySelectorAll("[data-open-chat]").forEach(function (btn) {
+          btn.addEventListener("click", function () { openChat(btn); });
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && opened) closeChat();
+        });
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var v = input.value; input.value = "";
+          send(v);
+        });
+        body.addEventListener("click", function (e) {
+          var btn = e.target.closest("[data-act]");
+          if (!btn) return;
+          var act = btn.getAttribute("data-act");
+          var targetId = act === "demo-form" ? "contact" : act;
+          if (act === "demo-form") {
+            var sel = document.getElementById("cPackage");
+            if (sel) sel.value = "ফ্রি demo chatbot আগে try করতে চাই";
+          }
+          closeChat();
+          var target = document.getElementById(targetId);
+          if (target) {
+            target.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+            if (act === "demo-form") {
+              setTimeout(function () {
+                var name = document.getElementById("cName");
+                if (name && window.innerWidth > 640) name.focus({ preventScroll: true });
+              }, reduced ? 50 : 700);
+            }
+          }
+        });
+
+        /* teaser bubble — একবারই দেখায়, নিজে নিজে সরে যায় */
+        if (teaser) {
+          teaserTimer = setTimeout(function () {
+            if (opened) return;
+            teaser.hidden = false;
+            teaserTimer = setTimeout(function () { teaser.hidden = true; }, 14000);
+          }, 2600);
+          teaser.addEventListener("click", function (e) {
+            if (e.target.id === "teaserClose") return;
+            openChat(fab);
+          });
+          teaser.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openChat(fab); }
+          });
+          document.getElementById("teaserClose").addEventListener("click", function (e) {
+            e.stopPropagation();
+            teaser.hidden = true;
+            if (teaserTimer) { clearTimeout(teaserTimer); teaserTimer = null; }
+          });
         }
       })();
     </script>
